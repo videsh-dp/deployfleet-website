@@ -16,7 +16,7 @@ export const SITE = {
   phone: '', // e.g. '+1 (555) 010 2030'
   phoneHref: '', // e.g. 'tel:+15550102030'
   email: 'support@deployfleet.com', // PLACEHOLDER: confirm inbox
-  ogImage: '/og-image.png',
+  ogImage: '/og-image.jpg',
   social: [] as { label: string; href: string }[],
 };
 

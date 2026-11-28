@@ -19,7 +19,7 @@ const featured = SERVICES.slice(0, 6);
 ---
 <Base
   title="DeployFleet | On-Demand Field Technicians for IT & Low-Voltage Work"
-  description="Post, match, track, close out and pay. DeployFleet dispatches verified field technicians for POS, networking, cabling, CCTV, access control, alarms and more, including after-hours and weekends."
+  description="Verified field technicians for POS, networking, cabling, CCTV, access control and alarms. Fast dispatch, after-hours too, with photo-documented closeouts."
   schema={[{
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -37,12 +37,12 @@ const featured = SERVICES.slice(0, 6);
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-copy">
-        <span class="eyebrow"><Icon name="tools" />Trusted tech services</span>
-        <h1>On-Demand Field Techs. Verified. Ready.</h1>
-        <p class="hero-lead">The smarter way for businesses to hire skilled technicians: fast, flexible, and nationwide.</p>
+        <span class="eyebrow"><Icon name="tools" />Speed with accountability</span>
+        <h1>Verified IT &amp; <span class="nowrap">low-voltage</span> techs for every location you&nbsp;run</h1>
+        <p class="hero-lead">Post a POS, network, camera or cabling job. We match a verified tech by skill and location, after-hours too, and you get a photo-documented closeout when it’s done.</p>
         <div class="hero-ctas">
-          <a class="btn btn--primary" href={appLinks.registerCompany}>Start Now <Icon name="arrow" /></a>
-          <a class="btn btn--white" href={u('/services/')}>View Services <Icon name="arrow" /></a>
+          <a class="btn btn--primary" href={appLinks.registerCompany} data-cta="post_job" data-cta-location="hero">Post a Job <Icon name="arrow" /></a>
+          <a class="btn btn--white" href={u('/how-it-works/')} data-cta="how_it_works" data-cta-location="hero">See how it works <Icon name="arrow" /></a>
         </div>
         {stats.length > 0 && (
           <div class="hero-stats">
@@ -97,15 +97,15 @@ const featured = SERVICES.slice(0, 6);
         <BadgeRing />
       </div>
       <div class="reveal">
-        <span class="eyebrow"><Icon name="tools" />About our company</span>
-        <h2>We Provide Experienced Tech Services</h2>
-        <p class="lead">When a site goes down, finding the right technician quickly shouldn’t feel like a scramble. We connect businesses and service providers with skilled, verified field technicians for on-demand and scheduled IT and low-voltage work.</p>
+        <span class="eyebrow"><Icon name="tools" />Why we built it</span>
+        <h2>When a site goes down, you need a tech, not a scramble</h2>
+        <p class="lead">We connect businesses and service providers with skilled, verified field technicians for on-demand and scheduled IT and low-voltage work.</p>
         <div class:list={['about-grid', { 'about-grid--solo': !highlight }]}>
           <ul class="check-list">
-            <li><Icon name="arrow" />Request &amp; Scheduling</li>
-            <li><Icon name="arrow" />Smart Matching by Skill &amp; Location</li>
-            <li><Icon name="arrow" />After-Hours &amp; Weekend Availability</li>
-            <li><Icon name="arrow" />Photo-Documented Closeouts</li>
+            <li><Icon name="arrow" />Request &amp; scheduling</li>
+            <li><Icon name="arrow" />Matching by skill &amp; location</li>
+            <li><Icon name="arrow" />After-hours &amp; weekend availability</li>
+            <li><Icon name="arrow" />Photo-documented closeouts</li>
           </ul>
           {highlight && (
             <div class="about-proof">
@@ -138,9 +138,9 @@ const featured = SERVICES.slice(0, 6);
       <div class="section-head">
         <div>
           <span class="eyebrow"><Icon name="tools" />Our services</span>
-          <h2>Expert and Reliable Tech you can Trust</h2>
+          <h2>Every low-voltage job, one dispatch</h2>
         </div>
-        <p>Connect with verified technicians or get hired for on-demand jobs, anytime, anywhere across the U.S.</p>
+        <p>From a single camera outage to a multi-site POS rollout, post the job once and DeployFleet finds a verified tech who has done it before.</p>
       </div>
       <div class="card-grid">
         {featured.map((s) => <ServiceCard service={s} />)}
@@ -154,7 +154,7 @@ const featured = SERVICES.slice(0, 6);
     <div class="container">
       <div class="section-head section-head--center">
         <span class="eyebrow"><Icon name="tools" />How it works</span>
-        <h2>How DeployFleet Works</h2>
+        <h2>How DeployFleet works</h2>
         <p>{SITE.oneLiner}</p>
       </div>
       <StepsTabs />
