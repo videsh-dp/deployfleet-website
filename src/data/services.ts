@@ -40,7 +40,7 @@ export const SERVICES: Service[] = [
     short: 'Register swaps, pin pads, printers/scanners, after-hours cutovers, multi-site rollouts.',
     metaTitle: 'POS Install & Rollout Technicians',
     metaDescription:
-      'On-demand POS technicians for register swaps, pin pads, printers, scanners, after-hours cutovers and multi-site rollouts, with consistent closeouts at every store.',
+      'On-demand POS technicians for register swaps, pin pads, printers, scanners, after-hours cutovers and multi-site rollouts, with consistent closeouts.',
     intro:
       'POS work has to happen fast and often after close. DeployFleet helps you staff single-store swaps and multi-site rollouts with technicians who know the hardware and follow the same checklist at every location.',
     tasks: ['Register and terminal swaps', 'Pin pad installs and replacements', 'Receipt printer and scanner setup', 'After-hours cutovers', 'Multi-site rollout waves', 'Peripheral and network connectivity checks'],

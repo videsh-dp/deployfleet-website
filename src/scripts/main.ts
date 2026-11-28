@@ -1,10 +1,11 @@
 // Analytics: PostHog loads after the page is interactive, only when a project key is configured.
 type Props = Record<string, unknown>;
-let posthog: { capture: (event: string, props?: Props) => void } | null = null;
-const queued: [string, Props?][] = [];
-export const track = (event: string, props?: Props) => {
-  if (posthog) posthog.capture(event, props);
-  else queued.push([event, props]);
+type Opts = { transport?: 'XHR' | 'fetch' | 'sendBeacon'; send_instantly?: boolean };
+let posthog: { capture: (event: string, props?: Props, opts?: Opts) => void } | null = null;
+const queued: [string, Props?, Opts?][] = [];
+export const track = (event: string, props?: Props, opts?: Opts) => {
+  if (posthog) posthog.capture(event, props, opts);
+  else queued.push([event, props, opts]);
 };
 const phConfig = document.querySelector<HTMLMetaElement>('meta[name="ph-config"]');
 if (phConfig?.dataset.key) {
@@ -15,13 +16,43 @@ if (phConfig?.dataset.key) {
       capture_pageview: true,
       capture_pageleave: true,
       autocapture: true, // clicks on CTAs, nav, video play buttons, form submits
+      // Keep the anonymous visitor ID in a cookie on .deployfleet.com, so the app on app.deployfleet.com
+      // (same PostHog project) continues the same person and the site -> sign-up funnel joins up.
+      cross_subdomain_cookie: true,
+      persistence: 'localStorage+cookie',
       session_recording: { maskAllInputs: true },
       loaded: (p) => p.register({ site: 'marketing' }),
     });
     posthog = ph;
-    queued.splice(0).forEach(([e, p]) => ph.capture(e, p));
+    queued.splice(0).forEach(([e, p, o]) => ph.capture(e, p, o));
   }).catch(() => { /* analytics must never break the site */ });
 }
+
+// Funnel tracking: one `cta_clicked` event for every link into the app (sign-up, log in) and to the
+// contact page, with which CTA it was and where on the page it sat. Links can name themselves with
+// data-cta / data-cta-location; otherwise both are worked out from the URL and the surrounding block.
+const APP_HOST = 'app.deployfleet.com';
+const PLACES: [string, string][] = [
+  ['[data-mobile-cta]', 'mobile_sticky'], ['.nav-mobile-ctas', 'mobile_menu'], ['header', 'header'],
+  ['footer', 'footer'], ['.cta-band', 'cta_band'], ['.hero', 'hero'], ['.page-hero', 'page_hero'],
+  ['aside', 'sidebar'], ['main', 'body'],
+];
+document.addEventListener('click', (e) => {
+  const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]');
+  if (!a) return;
+  let url: URL;
+  try { url = new URL(a.href, location.href); } catch { return; }
+  let cta = a.dataset.cta;
+  if (!cta && url.host === APP_HOST) {
+    if (url.pathname.startsWith('/register')) cta = url.searchParams.get('role') === 'technician' ? 'join_technician' : 'post_job';
+    else if (url.pathname.startsWith('/login')) cta = 'log_in';
+  }
+  if (!cta && url.host === location.host && url.pathname.endsWith('/contact/')) cta = 'contact';
+  if (!cta) return;
+  const where = a.dataset.ctaLocation ?? PLACES.find(([sel]) => a.closest(sel))?.[1] ?? 'other';
+  // sendBeacon so the event survives the navigation to the app.
+  track('cta_clicked', { cta, cta_location: where, cta_text: a.textContent?.trim().slice(0, 60), destination: url.href, page: location.pathname }, { transport: 'sendBeacon', send_instantly: true });
+});
 
 // Header shadow on scroll
 const header = document.querySelector<HTMLElement>('[data-header]');
