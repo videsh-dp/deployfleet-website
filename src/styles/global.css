@@ -196,9 +196,9 @@ strong { color: var(--ink); font-weight: 600; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- Brand strip ---------- */
-.brand-strip { position: relative; overflow: hidden; background: var(--blue); color: #fff; }
+.brand-strip { position: relative; overflow: hidden; background: #161616; color: #fff; border-top: 1px solid rgba(255,255,255,.08); }
 .brand-strip::before {
-  content: ''; position: absolute; inset: 0; opacity: .25; pointer-events: none;
+  content: ''; position: absolute; inset: 0; opacity: .06; pointer-events: none;
   background:
     repeating-radial-gradient(circle at 70% 120%, transparent 0 38px, rgba(255,255,255,.6) 39px 40px),
     repeating-radial-gradient(circle at 20% -40%, transparent 0 46px, rgba(255,255,255,.5) 47px 48px);
@@ -208,12 +208,12 @@ strong { color: var(--ink); font-weight: 600; }
 .brand-logos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; list-style: none; margin: 0; padding: 0; }
 .brand-slot {
   height: 64px; display: flex; align-items: center; justify-content: center; gap: 8px;
-  border: 1.5px dashed rgba(255,255,255,.55); border-radius: var(--radius);
-  font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.9);
+  border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius); background: rgba(255,255,255,.03);
+  font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #fff;
   transition: background .2s;
 }
-.brand-slot:hover { background: rgba(255,255,255,.1); }
-.brand-slot svg { width: 18px; height: 18px; opacity: .85; }
+.brand-slot:hover { background: rgba(255,255,255,.08); border-color: var(--blue); }
+.brand-slot svg { width: 18px; height: 18px; color: var(--blue-light); }
 
 /* ---------- About (split) ---------- */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 80px); align-items: center; }
