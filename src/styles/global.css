@@ -654,4 +654,3 @@ body { overflow-wrap: break-word; }
 }
 a, button, summary, label { -webkit-tap-highlight-color: rgba(84, 66, 245, .15); }
 @media (max-width: 360px) { .contact-card { flex-direction: column; gap: 12px; } }
-.nowrap { white-space: nowrap; }
