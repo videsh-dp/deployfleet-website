@@ -1,0 +1,170 @@
+/* Technician ad landing page (/technicians/join/). Builds on global.css tokens and components. */
+
+/* ---------- Slim header ---------- */
+.lp-header-actions { display: flex; align-items: center; gap: 18px; }
+.lp-login {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px;
+  border: 1px solid rgba(255,255,255,.35); border-radius: 2px;
+  color: #E6E8F0; font-size: .9rem; transition: border-color .2s, color .2s;
+}
+.lp-login:hover { border-color: var(--blue-light); color: var(--blue-light); }
+.btn.lp-header-cta { min-height: 40px; padding: 8px 18px; font-size: .9rem; white-space: nowrap; }
+.lp-show-xs { display: none; }
+
+/* ---------- Hero ---------- */
+.lp-hero { padding: clamp(56px, 7vw, 88px) 0; }
+.lp-hero-inner { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(32px, 5vw, 64px); }
+.lp-hero h1 { color: #fff; margin-bottom: 18px; font-size: clamp(2.2rem, 4.6vw, 3.4rem); }
+.lp-grad { display: inline-block; background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@supports not (background-clip: text) { .lp-grad { color: var(--blue-light); } }
+.lp-hero .hero-lead { margin-bottom: 28px; }
+.lp-hero-points { list-style: none; margin: 30px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.lp-hero-points li { display: flex; align-items: center; gap: 8px; color: #fff; font-size: .92rem; }
+.lp-hero-points svg { width: 18px; height: 18px; color: var(--blue); flex: none; }
+.lp-hero-media { position: relative; }
+.lp-hero-media::before {
+  content: ''; position: absolute; inset: -14px -14px 14px 14px; border-radius: var(--radius-lg);
+  background: var(--gradient); opacity: .55;
+}
+.lp-hero-media img {
+  position: relative; width: 100%; height: auto; aspect-ratio: 517 / 296; object-fit: cover;
+  border-radius: var(--radius-lg); box-shadow: 0 30px 60px rgba(0,0,0,.45);
+}
+
+/* ---------- Shared section rhythm (tighter than the main site: ad pages should scan fast) ---------- */
+.lp-section { padding: clamp(56px, 7vw, 88px) 0; }
+.lp-section .section-head--center { margin-bottom: 40px; }
+.lp-section .section-head--center p { color: var(--muted); }
+
+/* ---------- Benefits ---------- */
+.lp-benefits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.lp-benefit {
+  display: flex; flex-direction: column; gap: 4px; padding: 26px 24px; background: #fff;
+  border: 1px solid var(--line); transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.lp-benefit:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: transparent; }
+.lp-benefit .feature-icon { background: rgba(84,66,245,.1); color: var(--purple); margin-bottom: 14px; }
+.lp-benefit h3 { font-size: 1.12rem; margin-bottom: 6px; }
+.lp-benefit p { margin: 0; font-size: .9rem; color: var(--muted); line-height: 1.5; }
+
+/* ---------- Skills ---------- */
+.lp-skills { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.lp-skill { background: #fff; border: 1px solid var(--line); overflow: hidden; position: relative; transition: transform .25s, box-shadow .25s; }
+.lp-skill::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--gradient); transition: width .35s; }
+.lp-skill:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.lp-skill:hover::after { width: 100%; }
+.lp-skill img { width: 100%; height: auto; aspect-ratio: 263 / 82; object-fit: cover; }
+.lp-skill h3 { display: flex; align-items: center; gap: 12px; margin: 0; padding: 16px 20px; font-size: 1.05rem; }
+.lp-skill h3 svg { width: 22px; height: 22px; color: var(--purple); flex: none; }
+
+/* ---------- Steps ---------- */
+.lp-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.lp-step { position: relative; text-align: center; padding: 0 8px; }
+.lp-step:not(:last-child)::after {
+  content: ''; position: absolute; top: 32px; left: calc(50% + 46px); right: calc(-50% + 46px - 28px);
+  height: 2px; background: linear-gradient(90deg, var(--blue), var(--purple)); opacity: .3;
+}
+.lp-step-icon {
+  display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%;
+  background: var(--gradient); color: #fff; box-shadow: 0 10px 24px rgba(84,66,245,.25);
+}
+.lp-step-icon svg { width: 28px; height: 28px; }
+.lp-step h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.lp-step-num { color: var(--purple); }
+.lp-step p { margin: 0 auto; max-width: 240px; font-size: .9rem; color: var(--muted); line-height: 1.5; }
+
+/* ---------- Sample jobs ---------- */
+.lp-jobs { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 980px; }
+.lp-job { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; padding: 22px 24px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.lp-job-icon { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: rgba(0,153,255,.1); color: var(--blue); }
+.lp-job-icon svg { width: 24px; height: 24px; }
+.lp-job h3 { font-size: 1.05rem; margin: 0 0 4px; }
+.lp-job-place { display: inline-flex; align-items: center; gap: 5px; font-size: .85rem; color: var(--muted); }
+.lp-job-place svg { width: 14px; height: 14px; color: var(--purple); }
+.lp-job p { margin: 4px 0 0; font-size: .9rem; color: var(--text); line-height: 1.45; }
+.lp-job-pay { font-size: 1.6rem; font-weight: 600; color: #1E9E5A; padding-left: 18px; border-left: 1px solid var(--line); align-self: stretch; display: flex; align-items: center; }
+.lp-note { text-align: center; font-size: .82rem; color: var(--muted); margin: 18px 0 0; }
+.lp-section .section-foot { margin-top: 28px; }
+
+/* ---------- Early access ---------- */
+.lp-early-wrap { padding: clamp(48px, 6vw, 72px) 0 0; }
+.lp-early {
+  position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 28px;
+  padding: clamp(30px, 4vw, 44px) clamp(24px, 4vw, 52px); border-radius: var(--radius-lg); color: #C9CFE3;
+  background:
+    radial-gradient(500px 300px at 95% 20%, rgba(0,153,255,.35), transparent 60%),
+    radial-gradient(500px 300px at 70% 120%, rgba(84,66,245,.45), transparent 60%),
+    var(--dark-2);
+}
+.lp-early h2 { color: #fff; margin: 12px 0 8px; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.lp-early p { margin: 0; max-width: 560px; }
+.lp-early .btn { flex: none; }
+.lp-badge {
+  display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--gradient); color: #fff;
+  font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+}
+
+/* ---------- FAQ ---------- */
+.lp-faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+.lp-faq-grid > * { min-width: 0; }
+.lp-faq-head h2 { margin-bottom: 12px; }
+.lp-faq-head p { color: var(--muted); }
+.lp-faq-contact a { color: var(--purple); border-bottom: 1px solid currentColor; overflow-wrap: anywhere; }
+.lp-faq summary { padding-top: 18px; padding-bottom: 18px; }
+.lp-faq summary:hover { color: var(--purple); }
+.lp-faq details[open] summary { color: var(--purple); }
+
+/* ---------- Final CTA ---------- */
+.lp-kicker { display: block; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.8); margin-bottom: 8px; }
+
+/* ---------- Slim footer ---------- */
+.site-footer.lp-footer { padding-top: 0; }
+.footer-bottom.lp-footer-inner { align-items: center; border-top: 0; padding: 28px 0; }
+@media (max-width: 960px) { .site-footer.lp-footer { padding-bottom: 76px; } }
+
+/* =============== Responsive =============== */
+@media (max-width: 1100px) {
+  .lp-benefits { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 960px) {
+  .lp-hero { padding: 44px 0 56px; }
+  .lp-hero-inner { grid-template-columns: 1fr; }
+  .lp-hero-media { max-width: 560px; }
+  .lp-skills { grid-template-columns: repeat(2, 1fr); }
+  .lp-steps { grid-template-columns: repeat(2, 1fr); row-gap: 36px; }
+  .lp-step::after { display: none; }
+  .lp-jobs { grid-template-columns: 1fr; max-width: 620px; }
+  .lp-early { flex-direction: column; align-items: flex-start; }
+  .lp-faq-grid { grid-template-columns: 1fr; }
+  .lp-final .cta-inner { align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .lp-login-long { display: none; }
+  .lp-header-actions { gap: 10px; }
+  .lp-login { padding: 8px 12px; }
+  .lp-hide-xs { display: none; }
+  .lp-show-xs { display: inline; }
+  .btn.lp-header-cta { padding: 8px 14px; }
+  .btn.lp-header-cta svg { display: none; }
+  .lp-hero-points { flex-direction: column; }
+  .lp-hero-media::before { inset: -8px -8px 8px 8px; }
+  .lp-benefits { grid-template-columns: 1fr; gap: 12px; }
+  .lp-benefit { flex-direction: row; align-items: flex-start; gap: 16px; padding: 20px; }
+  .lp-benefit .feature-icon { margin: 0; flex: none; width: 46px; height: 46px; }
+  .lp-skills { gap: 12px; }
+  .lp-skill h3 { padding: 12px 14px; font-size: .92rem; gap: 8px; }
+  .lp-skill h3 svg { width: 18px; height: 18px; }
+  .lp-steps { grid-template-columns: 1fr; gap: 14px; }
+  .lp-step { display: grid; grid-template-columns: 52px 1fr; column-gap: 16px; text-align: left; padding: 0; }
+  .lp-step-icon { grid-row: span 2; width: 52px; height: 52px; margin: 0; }
+  .lp-step-icon svg { width: 22px; height: 22px; }
+  .lp-step h3 { margin: 4px 0 4px; }
+  .lp-step p { margin: 0; max-width: none; }
+  .lp-job { grid-template-columns: auto 1fr; padding: 18px; gap: 14px; }
+  .lp-job-icon { width: 44px; height: 44px; align-self: start; }
+  .lp-job-pay { grid-column: 2; border-left: 0; padding: 0; font-size: 1.4rem; }
+  .lp-early .btn { width: 100%; }
+  .footer-bottom.lp-footer-inner { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 360px) { .lp-skills { grid-template-columns: 1fr; } }
+@media (max-width: 340px) { .lp-login { display: none; } }
