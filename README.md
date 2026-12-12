@@ -12,6 +12,7 @@ Static, SEO-focused marketing website for [DeployFleet](https://www.deployfleet.
 | `/services/` | `src/pages/services/index.astro` |
 | `/services/<slug>/` (10 pages) | `src/pages/services/[slug].astro` + `src/data/services.ts` |
 | `/technicians/` | `src/pages/technicians.astro` |
+| `/technicians/join/` (ad landing page, slim header/footer) | `src/pages/technicians/join.astro` + `src/styles/landing.css` |
 | `/contact/` | `src/pages/contact.astro` |
 | `/privacy/`, `/terms/` | `src/pages/privacy.astro`, `src/pages/terms.astro` |
 

@@ -1,0 +1,17 @@
+---
+import { u } from '../lib/url';
+import { SITE } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer lp-footer">
+  <div class="container">
+    <div class="footer-bottom lp-footer-inner">
+      <span>© {year} DeployFleet. All rights reserved.</span>
+      <nav aria-label="Legal">
+        <a href={u('/privacy/')}>Privacy Policy</a>
+        <a href={u('/terms/')}>Terms of Service</a>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </nav>
+    </div>
+  </div>
+</footer>

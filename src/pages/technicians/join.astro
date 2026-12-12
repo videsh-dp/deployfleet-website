@@ -1,0 +1,235 @@
+---
+// Technician sign-up landing page for paid ads (Google, Meta, etc.).
+// Slim header/footer (Base variant="landing"): every CTA leads to the technician sign-up in the app.
+import { u } from '../../lib/url';
+import '../../styles/landing.css';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE, appLinks } from '../../data/site';
+
+const join = appLinks.registerTechnician;
+
+const benefits = [
+  { icon: 'pin', title: 'Local work', text: 'Jobs matched to your service area and the radius you set.' },
+  { icon: 'coins', title: 'Secure payments', text: 'Payment is held by the platform and released when the job is approved.' },
+  { icon: 'calendar', title: 'Work your schedule', text: 'Weekdays, nights or weekends. Take only the jobs that fit.' },
+  { icon: 'trend', title: 'Grow your business', text: 'Ratings and repeat invites from companies that liked your work.' },
+];
+
+const skills = [
+  { img: 'cctv', icon: 'video', title: 'CCTV & Surveillance' },
+  { img: 'burglar-alarm', icon: 'shield', title: 'Burglar Alarm' },
+  { img: 'fire-alarm', icon: 'flame', title: 'Fire Alarm' },
+  { img: 'access-control', icon: 'lock', title: 'Access Control' },
+  { img: 'it-networking', icon: 'network', title: 'IT & Networking' },
+  { img: 'structured-cabling', icon: 'layers', title: 'Structured Cabling' },
+];
+
+const steps = [
+  { icon: 'user', title: 'Create your profile', text: 'Add your skills, experience and service area.' },
+  { icon: 'search', title: 'Find available jobs', text: 'Browse local jobs that match your skills, with scope and pay shown upfront.' },
+  { icon: 'handshake', title: 'Accept the job', text: 'Confirm the details, head to site and update status as you go.' },
+  { icon: 'card', title: 'Get paid', text: 'Submit your closeout with photos and notes, and get paid once it’s approved.' },
+];
+
+const jobs = [
+  { icon: 'video', title: 'CCTV Installation – Restaurant', place: 'Dallas, TX', text: 'Install 8 IP cameras and configure the NVR.', pay: '$650' },
+  { icon: 'network', title: 'Network Troubleshooting', place: 'Brooklyn, NY', text: 'Diagnose and fix network connectivity issues.', pay: '$250' },
+];
+
+const faqs = [
+  { q: 'Can I choose which jobs I work on?', a: 'Yes. You see the scope, location, schedule and pay before you accept, and you only take the jobs that fit your skills and schedule.' },
+  { q: 'How and when do I get paid?', a: 'Payment for each job is secured through the platform when you’re assigned. After you submit your closeout and the company approves the work, the money is released to your connected payout account.' },
+  { q: 'Do I need a license or certifications?', a: 'It depends on the job and your state. Add your licenses and certifications to your profile, and check each job’s requirements before you accept it.' },
+  { q: 'Can I work part-time?', a: 'Yes. Set your availability for weekdays, evenings or weekends and pick up work when it suits you. It works alongside a full-time job or your own business.' },
+  { q: 'What kind of work is on DeployFleet?', a: 'Low-voltage and IT field work: CCTV, alarms, fire alarm, access control, networking and Wi-Fi, structured cabling, POS installs and on-site IT support.' },
+  { q: 'How long does sign-up take?', a: 'A few minutes. Create your account, add your skills and service area, and you’re ready to start finding jobs.' },
+];
+
+const pageTitle = 'Join as a Field Technician | Find Local Low-Voltage & IT Jobs';
+const pageDescription =
+  'Find local CCTV, alarm, access control, networking and cabling jobs. See the pay upfront, pick the work that fits your schedule, and get paid securely. Sign up in minutes.';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Become a Technician', path: '/technicians/' },
+  { name: 'Join', path: '/technicians/join/' },
+];
+---
+<Base
+  title={pageTitle}
+  description={pageDescription}
+  variant="landing"
+  breadcrumbs={crumbs}
+  schema={[
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <!-- Hero -->
+  <section class="hero lp-hero">
+    <div class="container lp-hero-inner">
+      <div class="lp-hero-copy">
+        <span class="eyebrow"><Icon name="tools" />The marketplace built for field technicians</span>
+        <h1>Your Skills. Your Schedule.<br /> <span class="lp-grad">Your Earnings.</span></h1>
+        <p class="hero-lead">Find local jobs, choose the work that fits your schedule, and get paid for doing what you do best.</p>
+        <div class="hero-ctas">
+          <a class="btn btn--primary" href={join} data-cta="join_technician" data-cta-location="hero">Join as a Technician <Icon name="arrow-right" /></a>
+          <a class="btn btn--outline" href="#jobs">See Sample Jobs</a>
+        </div>
+        <ul class="lp-hero-points">
+          <li><Icon name="check" />Pay shown before you accept</li>
+          <li><Icon name="check" />You pick the jobs</li>
+          <li><Icon name="check" />Sign up in minutes</li>
+        </ul>
+      </div>
+      <div class="lp-hero-media">
+        <img src={u('/img/join/join-hero.webp')} alt="DeployFleet technician installing a security camera on a building" width="517" height="296" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why join -->
+  <section class="section lp-section">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <h2>Why Join DeployFleet?</h2>
+        <p>A smarter way to find work, get paid and grow your technical business.</p>
+      </div>
+      <ul class="lp-benefits">
+        {benefits.map((b) => (
+          <li class="lp-benefit reveal">
+            <span class="feature-icon"><Icon name={b.icon} /></span>
+            <div>
+              <h3>{b.title}</h3>
+              <p>{b.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section section--soft lp-section">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <h2>Find Work That Matches Your Skills</h2>
+        <p>Opportunities across the technical services you know best.</p>
+      </div>
+      <ul class="lp-skills">
+        {skills.map((s) => (
+          <li class="lp-skill reveal">
+            <img src={u(`/img/join/job-${s.img}.webp`)} alt="" width="263" height="82" loading="lazy" decoding="async" />
+            <h3><Icon name={s.icon} />{s.title}</h3>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section lp-section" id="how">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <h2>How It Works</h2>
+        <p>From sign-up to getting paid in four simple steps.</p>
+      </div>
+      <ol class="lp-steps">
+        {steps.map((s, i) => (
+          <li class="lp-step reveal">
+            <span class="lp-step-icon"><Icon name={s.icon} /></span>
+            <h3><span class="lp-step-num">{i + 1}.</span> {s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Sample jobs -->
+  <section class="section section--soft lp-section" id="jobs">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <h2>Sample Opportunities</h2>
+        <p>Examples of the kind of work you can find on DeployFleet.</p>
+      </div>
+      <ul class="lp-jobs">
+        {jobs.map((j) => (
+          <li class="lp-job reveal">
+            <span class="lp-job-icon"><Icon name={j.icon} /></span>
+            <div class="lp-job-body">
+              <h3>{j.title}</h3>
+              <span class="lp-job-place"><Icon name="pin" />{j.place}</span>
+              <p>{j.text}</p>
+            </div>
+            <span class="lp-job-pay" aria-label={`Pay ${j.pay}`}>{j.pay}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="lp-note">Examples only. Pay varies by job, scope and location.</p>
+      <div class="section-foot">
+        <a class="btn btn--primary" href={join} data-cta="join_technician" data-cta-location="sample_jobs">Join to See Jobs Near You <Icon name="arrow-right" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Early access -->
+  <section class="lp-early-wrap" aria-labelledby="early-title">
+    <div class="container">
+      <div class="lp-early reveal">
+        <div>
+          <span class="lp-badge">Early access</span>
+          <h2 id="early-title">Become a Founding Technician.</h2>
+          <p>Be among the first technicians on DeployFleet, help shape the platform, and get early access to new opportunities in your area.</p>
+        </div>
+        <a class="btn btn--white" href={join} data-cta="join_technician" data-cta-location="early_access">Get Early Access <Icon name="arrow-right" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section lp-section" id="faq">
+    <div class="container lp-faq-grid">
+      <div class="lp-faq-head">
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick answers about working with DeployFleet.</p>
+        <p class="lp-faq-contact">Still have a question? <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+      <div class="faq lp-faq">
+        {faqs.map((f) => (
+          <details name="tech-faq">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="cta-band lp-final" aria-label="Join DeployFleet">
+    <div class="container cta-inner">
+      <div>
+        <span class="lp-kicker">Your next opportunity starts here</span>
+        <h2>You Bring the Skills. We Bring the Opportunities.</h2>
+        <p>Join a growing marketplace built for skilled field technicians.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn--white" href={join} data-cta="join_technician" data-cta-location="cta_band">Join as a Technician <Icon name="arrow-right" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Carry ad attribution (UTM tags and click IDs) from this page's URL into the app sign-up links,
+  // so the app can see which campaign a new technician came from.
+  const KEYS = /^(utm_[a-z]+|gclid|gbraid|wbraid|fbclid|msclkid|ttclid|li_fat_id)$/;
+  const incoming = [...new URLSearchParams(location.search)].filter(([k]) => KEYS.test(k));
+  if (incoming.length) {
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="https://app.deployfleet.com/"]').forEach((a) => {
+      const url = new URL(a.href);
+      incoming.forEach(([k, v]) => { if (!url.searchParams.has(k)) url.searchParams.set(k, v); });
+      a.href = url.href;
+    });
+  }
+</script>

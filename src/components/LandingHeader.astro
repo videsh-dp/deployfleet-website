@@ -1,0 +1,20 @@
+---
+// Slim header for ad landing pages: logo, log in and the one sign-up CTA. No site navigation,
+// so paid traffic isn't pulled away from signing up.
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { appLinks } from '../data/site';
+---
+<header class="site-header lp-header" data-header>
+  <div class="container header-inner">
+    <Logo variant="light" />
+    <div class="lp-header-actions">
+      <a class="lp-login" href={appLinks.login} data-cta="log_in" data-cta-location="header">
+        <span class="lp-login-long">Technician&nbsp;</span>Login
+      </a>
+      <a class="btn btn--primary lp-header-cta" href={appLinks.registerTechnician} data-cta="join_technician" data-cta-location="header">
+        <span class="lp-hide-xs">Join as a Technician</span><span class="lp-show-xs">Join now</span> <Icon name="arrow-right" />
+      </a>
+    </div>
+  </div>
+</header>
